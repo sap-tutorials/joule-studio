@@ -27,7 +27,6 @@ parser: v2
 - How to write an intent statement for an agent that detects at-risk suppliers and recommends alternatives
 - How to review and validate the assets created, including the generated **Product Requirements Document (PRD)**
 - How Joule Studio generates a solution using dedicated MCP servers for supplier scorecards, operational scores, and purchase order history
-- How to deploy an agent that gives procurement managers early supplier risk alerts and ranked alternative recommendations inside Joule's conversational interface
 
 ## Intro
 
@@ -45,7 +44,7 @@ Every procurement team lives with the same fear: a critical supplier starts to s
 
 In this tutorial, you build a **Supplier Performance Assistant** using Joule Studio. The agent reasons over live supplier data in SAP S/4HANA Cloud - evaluation scorecards, operational scores, and purchase order history - detects suppliers trending toward risk, cross-references the approved supplier master data for alternatives, and delivers a plain-language advisory to the procurement manager at the moment the risk emerges, not months later. In practice, a procurement manager asks Joule something like *"which suppliers are currently trending toward risk?"* and the agent returns a ranked at-risk list with explanation and approved alternatives, right inside Joule's conversational interface.
 
-You will move through all phases of the Joule Studio intent-based development process: from a plain-language intent statement to a deployed Python agent that calls SAP S/4HANA through auto-generated MCP servers.
+You will move through all phases of the Joule Studio intent-based development process: from a plain-language intent statement to a fully integrated Python agent that calls SAP S/4HANA through auto-generated MCP servers.
 
 > **About the scenario:** The supplier, scorecard, and purchase order values referenced in this tutorial are illustrative. The agent pattern applies to any organisation running structured supplier evaluation in SAP S/4HANA Cloud with approved supplier master data maintained.
 
@@ -303,50 +302,9 @@ Which suppliers are currently trending toward risk?
 
 The **Traces** tab shows each step of the agent's reasoning - which MCP tools it called, what data came back, and how it arrived at the at-risk classification and recommendation.
 
-### Deploy the Agent to Development Landscape
-
-With all tests passed, the solution is ready for deployment.
-
-1. Choose **Deploy** in the top bar. Then confirm with **Deploy** again in the dialog.
-
-Joule Studio packages the agent and the MCP servers and deploys them to the **SAP managed service** on BAIP. Once deployment completes, `deploy_result.json` in the `specification/` folder is populated with the live endpoint URL, runtime ID, and deployment timestamp.
-
-Your agent is now operational and available to procurement managers.
-
-> If you are working in a team or want to version-control the generated code, Joule Studio supports GitHub sync. You can find this option under **Actions** in the top bar.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When a procurement manager asks Joule a supplier-related question - the same shape as the Preview test prompt, for example *"which suppliers are currently trending toward risk?"* or *"what alternatives do we have for Supplier X?"* - Joule routes the request to the Supplier Performance Assistant. The manager does not need to know that a custom agent exists or how to find it.
-
-Each session follows this sequence:
-
-1. **Supplier data retrieval** - The agent calls the generated MCP servers to assemble the context it needs (the exact MCP server names Joule generates will vary slightly between runs):
-   - **Evaluation scorecards** from the Supplier Evaluation Scorecard MCP server - the latest supplier evaluation scores and scoring history from SAP S/4HANA Cloud
-   - **Operational KPI trends** from the Operational Score MCP server - delivery, quality, and service score trends from SAP S/4HANA Cloud
-   - **Purchase order history** from the Purchase Order MCP server - transaction history for root-cause context from SAP S/4HANA Cloud
-
-    The agent reasons over whatever subset of the sources returns successfully. If one source is unavailable, the agent proceeds with the sources it has and flags the gap in the advisory.
-
-2. **At-risk classification** - The agent applies scoring logic against the configured risk thresholds (defined in the PRD guardrails) to classify each supplier in scope. A supplier is flagged **at-risk** when evaluation scores decline or fall below thresholds, operational KPI trends degrade, or purchase order patterns surface quality or delivery issues.
-
-3. **Alternative supplier search** - For every at-risk supplier identified, the agent searches the SAP supplier master data for approved alternatives in the same category - **only approved vendors are considered**, never unapproved sources.
-
-4. **Advisory response generation** - The agent generates a plain-language advisory that pairs the at-risk flag, the specific signals that triggered it, and the ranked approved alternatives together, with a traceable rationale grounded in the retrieved data.
-
-5. **Conversational follow-up** - The procurement manager can ask follow-up questions in natural language - about a specific supplier, a specific risk type, a specific category, or an alternative's recent performance - and the agent responds using the already-assembled context, calling additional MCP tools only when a new data pull is needed.
-
-6. **Audit logging** - Every MCP tool call, risk classification decision, alternative recommendation, and manager follow-up is logged with structured log statements and an OpenTelemetry span. Initiating a re-source or contract review remains the manager's action through standard SAP transactions.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the **Manage** tab in Joule Studio to view runtime status, usage metrics, and audit logs.
-
 ### Summary
 
-You have completed the end-to-end design and deployment of a Supplier Performance Assistant using SAP Joule Studio. In doing so, you have:
+You have completed the end-to-end design and testing of a Supplier Performance Assistant using SAP Joule Studio. In doing so, you have:
 
 - Framed the agent as a **continuous monitoring and advisory layer** on top of fully functional SAP S/4HANA Cloud scope - supplier evaluation scorecards, operational scores, and purchase order history cover the data; the agent adds the proactive detection, alternative-supplier search, and plain-language advisory that SAP standard does not do natively
 - Written a one-sentence intent statement that Joule Studio translated - in Fast Track mode, with a confirmed Business Goal - into a complete solution with a strong Intent fit score and a set of business milestones covering the agent's end-to-end flow
@@ -354,6 +312,5 @@ You have completed the end-to-end design and deployment of a Supplier Performanc
 - Inspected a generated specification that confirmed SAP S/4HANA Cloud as the sole in-scope source system (SAP Ariba explicitly out of scope for this run) and auto-generated **a set of MCP servers** from SAP OData API specs covering supplier evaluation scorecards, operational scores, and purchase order history - no manual integration code required
 - Reviewed the agent's low-code view (model and creativity settings chosen by Joule for reproducible advisories, plus circuit-breaker and summarization configuration) and the pro-code view (Python with LangChain, LangGraph, SAP Cloud SDK, and the MCP providers that route tool calls to the generated servers)
 - Confirmed a comprehensive auto-generated test suite covering Structure, Server, and Agent test categories - including content safety, prompt-injection resistance, per-MCP-server tool correctness, and end-to-end at-risk-detection paths
-- Deployed the agent to the SAP managed service and understood its production interaction sequence through Joule - from manager question, through supplier evaluation scorecard retrieval, operational score retrieval, and purchase order history retrieval, to the at-risk flag and ranked alternatives, with full audit logging of every advisory produced
 
 The agent transforms supplier risk discovery from a **periodic, manual, reactive** process into a **continuous, data-grounded, proactive** one - letting procurement managers catch at-risk suppliers before disruption and act on approved alternatives from the first signal, while leaving every sourcing decision firmly in the manager's hands.

@@ -26,7 +26,6 @@ parser: v2
 - How to write a two-sentence intent statement that lets Joule Studio generate the whole solution in Fast Track mode
 - How Joule Studio turns the intent into a Product Requirements Document (PRD), a Specification, and auto-generated MCP server integrations - with no manual coding
 - How to review the generated agent, run the auto-generated test suite, and try the agent in Preview before deployment
-- How the deployed agent gives a sales rep contextualized discount recommendations - discount range, margin impact, risk level, and rationale - inside Joule's conversational interface
 
 ## Intro
 
@@ -44,7 +43,7 @@ Every sales negotiation turns on the same question: *how much discount can I off
 
 In this tutorial, you build an **AI Sales Assistant** using Joule Studio. The agent reasons over live SAP data - customer order history, pipeline context, and pricing/margin signals from across SAP Sales Cloud and SAP S/4HANA Cloud - and gives the rep a structured discount recommendation (range, margin impact, risk level, and rationale) at the point of negotiation.
 
-You will move through all phases of the Joule Studio intent-based development process: from a plain-language intent statement to a deployed Python agent that calls the SAP APIs through auto-generated MCP servers.
+You will move through all phases of the Joule Studio intent-based development process: from a plain-language intent statement to a fully integrated Python agent that calls the SAP APIs through auto-generated MCP servers.
 
 > **About the scenario:** The customer, order, and margin values referenced in this tutorial are illustrative. The agent pattern applies to any organisation running the opportunity-to-order process across SAP Sales Cloud and SAP S/4HANA Cloud.
 
@@ -298,50 +297,9 @@ Recommend discount strategy for customer Best Run SAP Company
 
 The **Traces** tab shows each step of the agent's reasoning - which MCP tools it called, what data came back, and how it arrived at the recommendation.
 
-### Deploy the Agent to Development Landscape
-
-With all tests passed, the solution is ready for deployment.
-
-1. Choose **Deploy** in the top bar. Then confirm with **Deploy** again in the dialog.
-
-Joule Studio packages the agent and the MCP servers and deploys them to the **SAP managed service** on BAIP. Once deployment completes, `deploy_result.json` in the `specification/` folder is populated with the live endpoint URL, runtime ID, and deployment timestamp.
-
-Your agent is now operational and available to sales representatives.
-
-> If you are working in a team or want to version-control the generated code, Joule Studio supports GitHub sync. You can find this option under **Actions** in the top bar.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When a sales rep asks Joule a discount-related question for an open deal - for example *"what discount should I offer Best Run SAP Company on their current opportunity?"* - Joule routes the request to the AI Sales Assistant. The rep does not need to know that a custom agent exists or how to find it.
-
-Each session follows this sequence:
-
-1. **Data retrieval across the MCP servers** - The agent calls the generated MCP servers to assemble the context it needs:
-   - **Order history** from the Sales Order MCP server - the customer's recent orders and line-item pricing from SAP S/4HANA Cloud
-   - **Pipeline context** from the Opportunity MCP server - the customer's open opportunities, current deal stage, and forecasting signals from SAP Sales Cloud
-   - **Margin reasoning** from the pricing/margin MCP server (Pricing Conditions or Sales Order Simulation, whichever Joule chose for your run) - pricing conditions, margin configuration, or server-side margin calculations for the deal under negotiation
-
-    The agent reasons over whatever subset of the sources returns successfully. If one source is unavailable, the agent proceeds with the sources it has and flags the gap in the recommendation (one of the four guardrails established in the PRD).
-
-2. **Margin impact assessment** - The agent calls the pricing/margin MCP server to determine the projected margin for the proposed discount. The reasoning is **server-side only**: it returns the margin that would result if the discount were applied, taking all pricing conditions and configuration into account, but it does not post anything back to SAP.
-
-3. **Risk classification** - Each candidate discount is classified on a risk scale. Any candidate whose projected margin drops below the configured margin floor (as defined in the PRD guardrails) is flagged **HIGH RISK** with an advisory to escalate per the sales organisation's governance.
-
-4. **Structured recommendation** - The agent narrates its output into a structured recommendation: a discount range, the projected margin impact, the deal risk level, and a plain-language rationale grounded in the retrieved history and pipeline signals. Because Joule configures a low-temperature setting for recommendation agents, the same inputs produce the same recommendation - the recommendation is reproducible and auditable.
-
-5. **Conversational refinement** - The rep can ask follow-up questions in natural language. The agent responds using the already-assembled context and, when a new discount percentage is being considered, triggers an additional margin-reasoning call so the margin impact in the follow-up answer matches what SAP would compute.
-
-6. **Audit logging** - Every MCP tool call, margin-reasoning call, recommendation presented, and rep follow-up is logged with structured log statements and an OpenTelemetry span - this is the outcome-tracked milestone operationalised. The agent itself does **not** write the final discount decision back to SAP; applying the discount remains the rep's action through standard SAP transactions and workflow.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the **Manage** tab in Joule Studio to view runtime status, usage metrics, and audit logs.
-
 ### Summary
 
-You have completed the end-to-end design and deployment of an AI Sales Assistant for discount strategy using SAP Joule Studio. In doing so, you have:
+You have completed the end-to-end design and testing of an AI Sales Assistant for discount strategy using SAP Joule Studio. In doing so, you have:
 
 - Framed the agent as an **AI reasoning layer** on top of fully functional SAP standard scope - SAP Sales Cloud and SAP S/4HANA Cloud cover the data retrieval and the server-side margin reasoning; the agent adds the cross-system correlation, risk classification, and rationale generation that neither system does natively
 - Written a two-sentence intent statement that Joule Studio translated - in Fast Track mode, with a confirmed Business Goal - into a complete solution with a strong Intent fit score and a set of business milestones covering the agent's end-to-end flow
@@ -349,6 +307,5 @@ You have completed the end-to-end design and deployment of an AI Sales Assistant
 - Inspected a generated specification that mapped the challenge to the **Lead to Cash** E2E process (Plan sales & manage performance, BPS-369) and auto-generated **a set of MCP servers** from SAP OData API specs covering order history, pricing/margin reasoning, and pipeline/opportunity context - no manual integration code required
 - Reviewed the agent's low-code view (model and creativity settings chosen by Joule for reproducible recommendations, plus circuit-breaker and summarization configuration) and the pro-code view (Python with LangChain, LangGraph, SAP Cloud SDK, and the MCP providers that route tool calls to the generated servers)
 - Confirmed a comprehensive auto-generated test suite covering Structure, Server, and Agent test categories - including content safety, prompt-injection resistance, per-MCP-server tool correctness, and end-to-end integration paths
-- Deployed the agent to the SAP managed service and understood its production interaction sequence through Joule - from rep question, through order history retrieval, opportunity retrieval, and server-side margin reasoning, to the structured recommendation, with full audit logging of every recommendation produced
 
 The agent transforms the discount decision from an **intuition-driven, data-fragmented, after-the-fact-measured** moment into a **data-grounded, cross-system-reasoned, in-the-moment supported** one - letting sales reps negotiate from a position of data rather than instinct, while leaving the final decision firmly in the rep's hands.

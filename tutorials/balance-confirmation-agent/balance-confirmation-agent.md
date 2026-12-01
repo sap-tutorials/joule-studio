@@ -25,7 +25,6 @@ parser: v2
 - How the generated **Product Requirements Document (PRD)** defines automation level, LLM boundaries, and operational guardrails
 - How Joule Studio structures a solution using **separate MCP servers** per SAP OData API
 - How to interpret the results of an **automated validation suite** before deployment
-- How to deploy a production-ready agent to the SAP managed service
 
 
 ## Intro
@@ -42,7 +41,7 @@ parser: v2
 
 At period-end and year-end, Finance teams face a predictable but demanding task: responding to balance confirmation requests from customers and vendors. Requests arrive through multiple channels - email, postal letter, or a portal - in inconsistent formats, at peak volume, and with high compliance stakes. An incorrect or delayed response risks both audit exposure and damaged business relationships.
 
-In this tutorial, you follow **Selina**, a Finance professional at fictional company **RaiLona Inc.**, as she uses **SAP Joule Studio** to build a custom AI agent that automates this workflow end-to-end. You will move through all six phases of the Joule Studio intent-based development process - from a plain-language intent statement through to a deployed Python agent integrated with SAP S/4HANA Cloud, SAP AI Core, and SAP BTP.
+In this tutorial, you follow **Selina**, a Finance professional at fictional company **RaiLona Inc.**, as she uses **SAP Joule Studio** to build a custom AI agent that automates this workflow end-to-end. You will move through all phases of the Joule Studio intent-based development process - from a plain-language intent statement to a fully integrated Python agent with SAP S/4HANA Cloud, SAP AI Core, and SAP BTP.
 
 > **About the example company:** RaiLona Inc. is a fictional enterprise used throughout this tutorial to illustrate a realistic Finance scenario. All names, figures, and system configurations are illustrative.
 
@@ -303,43 +302,9 @@ The **Testing** phase is triggered automatically by Joule once the solution buil
 
 You can do some further testing before deployment.
 
-### Deploy the Agent to Production
-
-With all tests passed and the validation score confirmed, the **Automated Processing of Balance Confirmations** agent is ready for deployment.
-
-1. Choose **Deploy**. Then confirm with **Deploy** again.
-
-![Deploy](140-deploy-solution.png)
-
-2. Joule Studio packages the agent and deploys it to the **SAP managed service** - the shared infrastructure that handles compute, scaling, connectivity, and runtime management for all Joule Studio solutions. You do not need to provision or operate any infrastructure manually.
-
-3. Once deployment completes, the `deploy_result.json` file in the `specification/` folder is populated with the live deployment details (endpoint URL, runtime ID, deployment timestamp).
-
-Your agent is now operational.
-
-**How the agent works in production**
-
-Once live, the agent processes incoming balance confirmation requests automatically:
-
-1. **Ingestion** - The agent detects an incoming request via email or document upload and ingests it.
-2. **Classification** - The LLM classifies the request as a verification request, balance list request, or exception-only request.
-3. **Data retrieval** - The agent calls the three MCP servers to fetch relevant open items, GL account line items, and accounting documents from live SAP S/4HANA data.
-4. **Reconciliation** - The deterministic engine compares the business partner's stated figures against the SAP data as of the stated reference date and flags any discrepancies.
-5. **Letter generation** - The LLM drafts a localized, legally compliant response letter for the specific request type and reconciliation outcome.
-6. **Routing decision**:
-   - **Fully matching**: The response letter is dispatched automatically.
-   - **Discrepancy or dispute**: The case is routed to a Finance team member for review and approval before the letter is sent.
-7. **Audit logging** - Every request receipt, classification decision, reconciliation result, routing decision, and letter dispatch is logged for full audit traceability.
-
-> The Finance team at RaiLona can query the audit log at any time to retrieve a complete, linked record of every balance confirmation request from ingestion to response - demonstrating audit-readiness to auditors and compliance teams.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the **Manage** tab in Joule Studio to access governance and monitoring. Here you can view runtime status, active deployments, usage metrics, and audit logs.
-
 ### Summary
 
-You have completed the end-to-end creation and deployment of an Automated Processing of Balance Confirmations agent using SAP Joule Studio. In doing so, you have:
+You have completed the end-to-end creation and testing of an Automated Processing of Balance Confirmations agent using SAP Joule Studio. In doing so, you have:
 
 - Identified the three types of balance confirmation request (verification, balance list, exception-only) and the five manual pain points they create
 - Written a focused intent statement that Joule Studio translated into a structured, production-ready solution
@@ -347,6 +312,5 @@ You have completed the end-to-end creation and deployment of an Automated Proces
 - Evaluated a generated PRD, including product objectives, automation level, LLM vs. deterministic engine boundaries, read-only API access scope, and four operational guardrails
 - Inspected a generated file tree structured with **MCP servers** - for SAP OData APIs - and understood the role of each component
 - Interpreted a 42-test validation suite covering both unit tests and AI-powered evaluations, with a 100% pass rate
-- Deployed the agent to the SAP managed service and understood its end-to-end production behaviour - from ingestion to automatic dispatch or human-review routing
 
 The agent turns what was previously a multi-step manual process - spanning multiple systems, tools, and document editors - into a **guided, auditable, compliant workflow** that Finance teams can rely on at every period-end and year-end close.

@@ -22,7 +22,6 @@ author_profile: https://github.com/pbujnicka
 - How to identify a performance and goals recommendations workflow that is well-suited for agent automation
 - How to write an effective **intent statement** for an agent
 - How to review and validate the assets created, including the generated **Product Requirements Document (PRD)**
-- How to deploy a production-ready Joule Agent to the SAP managed service
 
 ## Intro
 
@@ -64,7 +63,7 @@ The manual approach to goal-setting creates the following operational challenges
 
 In this tutorial, you build a Performance and Goals recommendations Agent using Joule Studio. The agent connects live CRM data with the rep's SAP SuccessFactors profile and guides them through a structured conversation to set meaningful quarterly objectives grounded in real numbers. Once confirmed, the agent writes the goals directly into SAP SuccessFactors.
 
-You'll follow the full Joule Studio development process - from a plain-language description of what you want to a deployed Python agent integrated with both a CRM system and SAP SuccessFactors via MCP.
+You'll follow the full Joule Studio development process - from a plain-language description of what you want to a fully integrated Python agent with both a CRM system and SAP SuccessFactors via MCP.
 
 > **About the scenario:** The rep and territory data are illustrative. The same pattern works for any organization using CRM territory data and SuccessFactors Goal Management.
 
@@ -249,40 +248,14 @@ The **Testing** phase is triggered automatically by Joule once the solution buil
 
 You can do some further testing before deployment.
 
-### Deploy the Agent to Development Landscape
-
-With all tests passed and the validation score confirmed, the **Agent** is ready for deployment.
-
-1. Choose **Deploy**. Then confirm with **Deploy** again.
-   
-![Deploy](bis1.18.png)
-
-Joule Studio packages the agent and deploys it to the **SAP managed service** on BAIP. Once deployment completes, the `deploy_result.json` file in the `specification/` folder is populated with the live deployment details (endpoint URL, runtime ID, deployment timestamp).
-
-Your agent is now operational.
-
-> If you are working in a team or want to version-control the generated code, Joule Studio supports GitHub sync. You can find this option under **Git actions** in the top bar.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When users ask questions that match the agent's area of responsibility, Joule routes the request to the agent. Users don't need to know that a custom agent exists or how to find it.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the **Manage** tab in Joule Studio to access governance and monitoring. Here you can view runtime status, active deployments, usage metrics, and audit logs.
-
-
 ### Summary
 
-You have completed the end-to-end design and deployment of a Performance and Goals Recommendations Agent using Joule Studio. In doing so, you have:
+You have completed the end-to-end design and testing of a Performance and Goals Recommendations Agent using Joule Studio. In doing so, you have:
 
 - Identified the three dimensions of quarterly sales development objectives (pipeline, activity, growth) and the manual pain points that prevent data-grounded goal-setting today
 - Written an effective intent statement that Joule Studio translated into a structured, production-ready solution
 - Reviewed and validated an Idea Board with measurable goals and a recommended MCP-server architecture
 - Evaluated a generated PRD defining product objectives, automation level, LLM boundaries, and operational guardrails
 - Reviewed automated test coverage across data retrieval, goal recommendations, conversational flow, and SuccessFactors write-back
-- Deployed the agent to the SAP managed service
 
 The agent turns what was previously a fragmented, manual, quarterly exercise into a structured, data-grounded, conversational workflow from territory data retrieval to confirmed goals written directly into SuccessFactors with no manual development required.

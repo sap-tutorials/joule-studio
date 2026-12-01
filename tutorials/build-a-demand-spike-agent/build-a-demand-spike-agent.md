@@ -22,7 +22,6 @@ parser: v2
 
 - How to write an effective **intent statement** for an agent
 - How to review and validate the assets created, including the generated **Product Requirements Document (PRD)**
-- How to deploy a production-ready Joule Agent to the SAP managed service
 
 
 ## Intro
@@ -252,38 +251,13 @@ The **Testing** phase is triggered automatically by Joule once the solution buil
     You can do some further testing before deployment. You can try something like "How can I test this agent?" or "What are you responsible for?" to start the testing process.
 
 
-### Deploy the Agent to the Development Landscape
-
-With all tests passed and the validation score confirmed, the **Demand Spike Delivery Prioritization Agent** is ready for deployment.
-
-1. Choose **Deploy**. Then confirm with **Deploy** again.
-
-    <!-- border -->
-    ![Deploy](71.png)
-
-Joule Studio packages the agent and deploys it to the **SAP managed service** on BAIP. Once deployment completes, the `deploy_result.json` file in the `specification/` folder is populated with the live deployment details (endpoint URL, runtime ID, deployment timestamp).
-
-Your agent is now operational.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When users ask questions that match the agent's area of responsibility, Joule routes the request to the agent. Users don't need to know that a custom agent exists or how to find it.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the Manage tab in Joule Studio to access governance and monitoring. Here you can view runtime status, active deployments, usage metrics, and audit logs.
-
-
 ### Summary
 
-You have completed the end-to-end creation and deployment of a Demand Spike Delivery Prioritization Agent using SAP Joule Studio. In doing so, you have:
+You have completed the end-to-end creation and testing of a Demand Spike Delivery Prioritization Agent using SAP Joule Studio. In doing so, you have:
 
 - Written an effective intent statement that Joule Studio translated into a structured, production-ready solution
 - Reviewed and validated the intent document, including the reflected intent, problem statement, measurable goals, and a recommended architecture with a high percentage intent fit score
 - Evaluated a generated PRD, including product objectives, automation level, LLM boundaries, and operational guardrails
 - Executed an automated validation suite
-- Deployed the agent to the SAP managed service
 
 The agent turns what was previously a manual process into a **guided, auditable, human-approved workflow** with no manual development required.

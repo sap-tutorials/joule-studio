@@ -27,7 +27,6 @@ parser: v2
 - How to write an effective intent statement for an agent 
 - How to review and validate the assets created, including the generated **Product Requirements Document (PRD)**
 - How Joule Studio generates a solution using **dedicated MCP servers** for the closing task list and underlying financial data
-- How to deploy an agent that continuously monitors closing cycle progress and recommends the next closing activities to action, in the correct sequence, with clear reasoning
 
 
 ## Intro
@@ -46,7 +45,7 @@ Every financial close is a race against time. Dozens of interdependent tasks - d
 
 In this tutorial, you will build a **Financial Closing Advisor Agent** using Joule Studio. The agent connects to the SAP Financial Closing Cockpit to read the status of every task in the current closing cycle, evaluates the dependency graph and priority of the full task list, identifies what is completed, what is ready to start, and what is blocked - then recommends to the financial controller exactly which closing activities to action next, in the correct sequence, with the reasoning made explicit.
 
-You will move through all phases of the Joule Studio's intent-based development process: from a plain-language intent statement to a deployed Python agent integrated with SAP S/4HANA via dedicated MCP servers.
+You will move through all phases of the Joule Studio's intent-based development process: from a plain-language intent statement to a fully integrated Python agent with SAP S/4HANA via dedicated MCP servers.
 
 > **About the scenario:** The closing tasks and sequences referenced in this tutorial are illustrative. The agent pattern applies to any organisation running a structured financial close in SAP S/4HANA with tasks managed in the Financial Closing Cockpit.
 
@@ -295,37 +294,10 @@ Verify that all tests pass before proceeding to deployment.
 
     You can do some further testing here before deployment. Since the solution is not yet deployed, mock data will be used and not everything is testable. You can try something like "How can I test this agent?" or "What are you responsible for?" to start the testing process.
 
-### Deploy the Agent to Development Landscape
-
-With all tests passed and the validation score confirmed, the solution is ready for deployment.
-
-1. Choose **Deploy**. Then confirm with **Deploy** again.
-
-    ![Deploy](deploy_with_system.png)
-
-
-Joule Studio packages the agent and both MCP servers and deploys them to the **SAP managed service** on BAIP. Once deployment completes, `deploy_result.json` in the `specification/` folder is populated with the live endpoint URL, runtime ID, and deployment timestamp.
-
-Your agent is now operational and available to financial controllers.
-
-> If you are working in a team or want to version-control the generated code, Joule Studio supports GitHub sync. You can find this option under Actions in the top bar.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When users ask questions that match the agent’s area of responsibility, Joule routes the request to the agent. Users don’t need to know that a custom agent exists or how to find it.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the **Manage** tab in Joule Studio to access governance and monitoring. Here you can view runtime status, active deployments, usage metrics, and audit logs.
-
-
-
 
 ### Summary
 
-You have completed the end-to-end design and deployment of a Financial Closing Advisor Agent using SAP Joule Studio. In doing so, you have:
+You have completed the end-to-end design and testing of a Financial Closing Advisor Agent using SAP Joule Studio. In doing so, you have:
 
 - Identified the three closing task state categories (actionable, blocked, at-risk), the typical closing task sequence across preparation, operational close, valuation, intercompany, allocations, reporting, and period lock phases, and the six manual pain points - fragmented status view, dependency tracking by memory, reactive bottleneck discovery, unstructured prioritisation, fragmented escalation, and invisible progress - that the agent addresses
 - Written an intent statement that explicitly captures both the status monitoring objective and the sequenced recommendation with reasoning - ensuring Joule Studio generates a dependency graph engine rather than a simple status reader
@@ -333,6 +305,5 @@ You have completed the end-to-end design and deployment of a Financial Closing A
 - Evaluated a generated PRD defining three product objectives, a hybrid automation level, explicit engine vs. LLM boundaries with the key principle that the LLM narrates but never independently assesses task state, and four operational guardrails including predecessor validation completeness and stale data protection
 - Inspected a generated file tree with two MCP servers - a read/write Closing Cockpit server scoped to controller-confirmed write operations and a read-only Financial Data server scoped to root cause analysis- with the configuration parameters that govern dependency evaluation, deadline thresholds, and escalation behaviour
 - Reviewed a comprehensive test suite covering dependency traversal for linear and parallel chains, blocked and at-risk classification, root cause analysis, deadline escalation, confirmation gate enforcement, narration quality, and stale data detection
-- Deployed the agent to the SAP managed service and understood its full production interaction sequence - from task list retrieval and dependency graph traversal through root cause analysis, prioritised recommendation, conversational follow-up, task confirmation, and continuous refresh
 
 The agent transforms the financial close from a manually coordinated, memory-dependent, reactively managed process into a **continuously monitored, intelligently sequenced, and fully auditable workflow** - giving controllers a live action plan at every moment of the close cycle and giving Finance leadership the visibility they need without requiring manual status updates.
