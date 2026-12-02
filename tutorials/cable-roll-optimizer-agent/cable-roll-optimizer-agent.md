@@ -24,7 +24,6 @@ parser: v2
 - How to identify a manufacturing workflow with a clear optimisation objective suitable for agent automation
 - How to write an effective **intent statement** for a constraint-based optimisation agent
 - How to review and validate the assets created, including the generated **Product Requirements Document (PRD)**
-- How to deploy a production-ready Joule Agent to the SAP managed service
 
 ## Intro
 
@@ -42,7 +41,7 @@ Cable is one of the most common sources of avoidable material waste in manufactu
 
 In this tutorial, you build a **Cable Roll Optimizer Agent** using Joule Studio. The agent reads work order cable requirements from SAP S/4HANA, checks available batch stock across all storage locations, applies a deterministic optimisation engine to identify the roll or combination of rolls that minimises offcut waste, and - where local stock is insufficient - recommends raising a stock transfer order (STO) to bring the right roll from another location. All recommendations require human approval before any SAP data is modified.
 
-You'll follow the full Joule Studio development process - from a plain-language intent statement to a deployed Python agent integrated with SAP S/4HANA via dedicated MCP servers.
+You'll follow the full Joule Studio development process - from a plain-language intent statement to a fully integrated Python agent with SAP S/4HANA via dedicated MCP servers.
 
 > **About the scenario:** The cable types, roll lengths, and location names used in this tutorial are illustrative. The agent pattern applies to any manufacturing context where a continuous material (cable, pipe, tubing, sheet, wire, fabric) is consumed by length or area from batch-managed stock rolls or coils held across multiple locations.
 
@@ -304,39 +303,14 @@ You can do some further testing before deployment.
 
 > **If the STO creation test fails**, check that the Batch Stock MCP server's write credential has the correct SAP S/4HANA authorisation object for stock transfer order creation (`M_MSEG_BWA` with movement type 351 or equivalent for your system configuration).
 
-### Deploy the Agent to Development Landscape
-
-With all tests passed and the validation score confirmed, the **Cable Roll Optimizer Agent** is ready for deployment.
-
-1. Choose **Deploy**. Then confirm with **Deploy** again.
-
-![Deploy](140-deploy-solution.png)
-
-Joule Studio packages the agent and both MCP servers and deploys them to the **SAP managed service** on BAIP. Once deployment completes, the `deploy_result.json` file in the `specification/` folder is populated with the live deployment details (endpoint URL, runtime ID, deployment timestamp).
-
-Your agent is now operational and available to production planners.
-
-> If you are working in a team or want to version-control the generated code, Joule Studio supports GitHub sync. You can find this option under **Actions** in the top bar.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When users ask questions that match the agent's area of responsibility, Joule routes the request to the agent. Users don't need to know that a custom agent exists or how to find it.
-
-**Monitoring the Agent**
-
-Once deployed, switch to the **Manage** tab in Joule Studio to access governance and monitoring. Here you can view runtime status, active deployments, usage metrics, and audit logs.
-
 ### Summary
 
-You have completed the end-to-end design and deployment of a Cable Roll Optimizer Agent using Joule Studio. In doing so, you have:
+You have completed the end-to-end design and testing of a Cable Roll Optimizer Agent using Joule Studio. In doing so, you have:
 
 - Identified the three cable fulfillment scenarios (single-roll local, multi-roll local, cross-location) and the five manual pain points the agent addresses
 - Written an effective intent statement that explicitly describes the optimisation objective, the fulfillment scenarios, the approval gate, and the configurability requirements - giving Joule Studio the context to generate a deterministic engine rather than an LLM-based selection
 - Reviewed and validated the assets created, including the generated PRD defining product objectives, a hybrid automation level, explicit engine vs. LLM boundaries, and four operational guardrails
 - Inspected a generated file tree with dedicated MCP servers - a read-only Production Order server and a read/write Batch Stock server scoped to approve-gated STO creation
 - Reviewed automated test coverage across single-roll, multi-roll, and cross-location optimisation scenarios, certificate validation, threshold escalation, approval gate enforcement, and STO creation
-- Deployed the agent to the SAP managed service
 
 The agent replaces an ad hoc, intuition-based, per-location selection process with a **systematic, data-driven, auditable optimisation** - reducing offcut waste on every work order, surfacing cross-location stock proactively, and creating the audit trail needed to measure and continuously improve material efficiency.

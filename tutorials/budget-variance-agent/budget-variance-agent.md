@@ -17,13 +17,11 @@ parser: v2
 - Access to an **SAP S/4HANA Cloud** system with financial planning data and cost center hierarchy configured
 
 
-
 ## You will learn
 
 - How to identify a real-world finance automation use case suitable for a Joule Agent
 - How to write an effective **intent statement** for an agent
 - How to review and validate the assets created, including the generated **Product Requirements Document (PRD)**
-- How to deploy a production-ready Joule Agent to the SAP managed service
 
 
 ## Intro
@@ -38,7 +36,7 @@ parser: v2
 > - **Educational use only:** This environment is designed for learning and experimentation, not for production use.
 > - **Potential instability:** As a preview version, you may encounter occasional instability or unexpected behavior.
 
-Finance teams regularly face time-critical budget disruptions mid-fiscal year. A sudden energy price spike, a supplier surcharge, or a commodity cost event can impact dozens of cost centers simultaneously - triggering a manual, multi-day process of detection, analysis, approval, and write-back that is slow, error-prone, and leaves no structured audit trail. In this tutorial, you take the role of a finance controller who wants to build a custom AI agent using **Joule Studio** to automate this entire workflow end-to-end. You will move through the phases of the Joule Studio intent-based development process - from a plain-language intent statement through to a deployed, production-ready Python agent that integrates directly with SAP S/4HANA Cloud.
+Finance teams regularly face time-critical budget disruptions mid-fiscal year. A sudden energy price spike, a supplier surcharge, or a commodity cost event can impact dozens of cost centers simultaneously - triggering a manual, multi-day process of detection, analysis, approval, and write-back that is slow, error-prone, and leaves no structured audit trail. In this tutorial, you take the role of a finance controller who wants to build a custom AI agent using **Joule Studio** to automate this entire workflow end-to-end. You will move through the phases of the Joule Studio intent-based development process - from a plain-language intent statement to a fully integrated Python agent with SAP S/4HANA Cloud.
 
 
 ### Understand the Business Challenge
@@ -275,40 +273,16 @@ Verify that all tests pass before proceeding to deployment.
     You can do some further testing before deployment. You can try something like "How can I test this agent?" or "What are you responsible for?" to start the testing process.
 
 
-### Deploy the Agent to the Development Landscape
-
-With all tests passed and the validation score confirmed, the **Budgeting Agent for Cost Center Increases** is ready for deployment.
-
-1. Choose **Deploy**. You can use either button shown below. Then confirm with **Deploy** again.
-
-    <!-- border -->
-    ![Deploy](71.png)
-
-    <!-- border -->
-    ![Deploy](72.png)
-
-Joule Studio packages the agent and deploys it to the **SAP managed service** on BAIP. Once deployment completes, the `deploy_result.json` file in the `specification/` folder is populated with the live deployment details (endpoint URL, runtime ID, deployment timestamp).
-
-Your agent is now operational.
-
-> For governance reasons, deployment to production is not done from within Joule Studio.
-
-**How the agent works in production**
-
-Once deployed, agents are automatically discoverable through Joule. When users ask questions that match the agent's area of responsibility, Joule routes the request to the agent. Users don't need to know that a custom agent exists or how to find it.
-
-
 
 
 ### Summary
 
-You have completed the end-to-end creation and deployment of a Budgeting Agent for Cost Center Increases using SAP Joule Studio. In doing so, you have:
+You have completed the end-to-end creation and testing of a Budgeting Agent for Cost Center Increases using SAP Joule Studio. In doing so, you have:
 
 - Identified three types of budget disruption events (spot, sustained, cascade) and the manual pain points they create
 - Written an effective intent statement that Joule Studio translated into a structured, production-ready solution
 - Reviewed and validated the intent document, including the reflected intent, problem statement, measurable goals, and a recommended architecture with a high percentage intent fit score
 - Evaluated a generated PRD, including product objectives, automation level, LLM boundaries, and operational guardrails
 - Executed an automated validation suite
-- Deployed the agent to the SAP managed service
 
 The agent turns what was previously a multi-day, error-prone manual process into a **guided, auditable, human-approved workflow** - from anomaly detection to approved budget write-back - with no manual development required.
