@@ -172,7 +172,7 @@ At the top of the document, you will find the elevator pitch, the business need,
 
 **Must-Have Requirements**
 
-2. Scroll down and expand the **Requirements**.
+3. Scroll down and expand the **Requirements**.
 
     <!-- border -->
     ![Requirements](6.png)
@@ -181,7 +181,7 @@ This section provides ranked requirements, with their user stories and acceptanc
 
 **Automation Level and Agent Behaviour**
 
-3. Scroll down and expand the **Solution Architecture**.
+4. Scroll down and expand the **Solution Architecture**.
 
     <!-- border -->
     ![Solution Architecture](7.png)

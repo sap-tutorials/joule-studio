@@ -138,9 +138,7 @@ The **Intent** phase is the starting point of every agent in Joule Studio. You d
 > **Tip: Why sequencing and reasoning belong in the intent statement**
 > The key differentiator of this agent is not that it reads task status - that is straightforward data retrieval. What makes it valuable is that it evaluates the dependency chain and recommends the *correct sequence* of next actions with *explicit reasoning*. Including both elements in the intent statement ensures Joule Studio generates a dependency evaluation engine alongside the data retrieval layer, rather than producing a simple status dashboard.
 
-
-
-5. Confirm the business goals, and other questions, if any, to the best of your knowledge.
+6. Confirm the business goals, and other questions, if any, to the best of your knowledge.
 
     ![Business goals and metrics](metrics.png)
 
